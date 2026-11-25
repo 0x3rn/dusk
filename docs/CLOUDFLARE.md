@@ -69,7 +69,7 @@ The site lives at `https://dusk.corstack.dev`. The custom domain is attached to 
 2. **Neon Auth trusted domain**: add `dusk.corstack.dev` in the Neon console (or sign-in is refused).
 3. **Lemon Squeezy webhook**: `https://dusk.corstack.dev/api/webhook/lemonsqueezy`.
 
-The old `dusk-scheduler` Worker (`scheduler/`) is not needed any more: this Worker runs the timer itself. Delete it when the old host is retired.
+This Worker runs the dead-man's-switch timer itself (cron `*/15 * * * *` in `wrangler.jsonc`). The old separate `dusk-scheduler` Worker was deleted on 2026-11-25.
 
 ## Rollback
 

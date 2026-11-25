@@ -15,7 +15,6 @@ const eslintConfig = defineConfig([
     // Generated Cloudflare output (the OpenNext build and Wrangler's working files).
     ".open-next/**",
     ".wrangler/**",
-    "scheduler/.wrangler/**",
   ]),
 ]);
 
