@@ -9,13 +9,13 @@ export function ReleaseSafetySection() {
           {/* Left Column: Narrative & Supporting Points (approx 48%) */}
           <div className="lg:col-span-6 flex flex-col items-start">
             <span className="text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.08em] text-foreground-secondary mb-3 block">
-              Release rules
+              Before anything is sent
             </span>
             <h2 className="text-[28px] sm:text-[34px] lg:text-[38px] font-semibold text-foreground leading-[1.18] tracking-[-0.02em] mb-5">
-              No single missed check-in should decide everything.
+              One missed check-in is never enough to send your vault.
             </h2>
             <p className="text-[16px] sm:text-[17px] text-foreground-secondary leading-[1.65] mb-10">
-              Life gets busy. Phones get lost. Emails go unnoticed. Dusk is designed around that reality, with a staged process that gives you opportunities to respond before your digital estate can be released.
+              Life gets busy. Phones get lost. Emails go unread. So Dusk takes several steps, with several chances to stop it, before anything is sent.
             </p>
 
             {/* 4 Supporting Points */}
@@ -40,10 +40,10 @@ export function ReleaseSafetySection() {
                 </div>
                 <div>
                   <h4 className="text-[15px] font-semibold text-foreground mb-1">
-                    Trusted verification
+                    Someone confirms
                   </h4>
                   <p className="text-[14px] text-foreground-secondary leading-[1.6]">
-                    Trusted verifiers you choose can confirm you&apos;re okay, or confirm a release is real, before anything is sent.
+                    The people you choose can confirm you&apos;re okay, or that it really is time to send your items, before anything goes out.
                   </p>
                 </div>
               </div>
@@ -54,10 +54,10 @@ export function ReleaseSafetySection() {
                 </div>
                 <div>
                   <h4 className="text-[15px] font-semibold text-foreground mb-1">
-                    Cancellation and recovery
+                    You can stop it
                   </h4>
                   <p className="text-[14px] text-foreground-secondary leading-[1.6]">
-                    You can stop the process at any point before release. Checking in resets your timers.
+                    You can stop the process at any point before anything is sent. Checking in resets your timers.
                   </p>
                 </div>
               </div>
@@ -68,10 +68,10 @@ export function ReleaseSafetySection() {
                 </div>
                 <div>
                   <h4 className="text-[15px] font-semibold text-foreground mb-1">
-                    Selective delivery
+                    Each person gets only their part
                   </h4>
                   <p className="text-[14px] text-foreground-secondary leading-[1.6]">
-                    Each beneficiary receives only the package explicitly assigned to them, never unrestricted vault access.
+                    Each person receives only what you chose for them — never the whole vault.
                   </p>
                 </div>
               </div>
@@ -128,7 +128,7 @@ export function ReleaseSafetySection() {
                     </span>
                     <div>
                       <h4 className="text-[15px] font-semibold text-foreground">
-                        Grace period
+                        Waiting period
                       </h4>
                       <p className="text-[13px] text-foreground-secondary">
                         Reminders and time to respond.
@@ -148,10 +148,10 @@ export function ReleaseSafetySection() {
                     </span>
                     <div>
                       <h4 className="text-[15px] font-semibold text-foreground">
-                        Verification
+                        People confirm
                       </h4>
                       <p className="text-[13px] text-foreground-secondary">
-                        Trusted verifiers and the other checks you set.
+                        Trusted contacts and the other checks you set.
                       </p>
                     </div>
                   </div>
@@ -168,10 +168,10 @@ export function ReleaseSafetySection() {
                     </span>
                     <div>
                       <h4 className="text-[15px] font-semibold text-foreground">
-                        Release decision
+                        Send or stop
                       </h4>
                       <p className="text-[13px] text-foreground-secondary">
-                        Items are sent only if every condition you set is met.
+                        Items are sent only if every check you set passes.
                       </p>
                     </div>
                   </div>
@@ -183,7 +183,7 @@ export function ReleaseSafetySection() {
 
               {/* Guardrails Footer */}
               <div className="mt-6 pt-4 border-t border-border flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between text-[12px] text-foreground-secondary">
-                <span>You can cancel any time before release</span>
+                <span>You can cancel any time before anything is sent</span>
                 <span className="flex items-center gap-1.5 font-medium text-foreground">
                   <CheckCircle2 className="w-3.5 h-3.5 text-accent-text" />
                   Every step is logged

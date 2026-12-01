@@ -63,7 +63,7 @@ export function DuskLogo({
         </span>
         {showTagline && (
           <span className="text-[11px] text-foreground-secondary font-mono tracking-tight mt-1">
-            Digital estate vault
+            What you leave behind
           </span>
         )}
       </div>

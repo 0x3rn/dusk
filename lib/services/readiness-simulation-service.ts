@@ -196,7 +196,7 @@ export class ReadinessSimulationService {
         title: "Proof-of-Life Schedule Active",
         status: "FAIL",
         summary: "No Proof-of-Life check-in schedule is configured.",
-        remediation: "Configure your check-in interval and grace period.",
+        remediation: "Configure your check-in interval and waiting period.",
         affectedResourceIds: [],
       });
     } else if (schedule.state !== "HEALTHY" && schedule.state !== "PAUSED") {

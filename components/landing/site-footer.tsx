@@ -18,7 +18,7 @@ export function SiteFooter() {
               <DuskLogo showTagline={true} />
             </div>
             <p className="text-[14px] text-foreground-secondary leading-[1.6]">
-              Your digital life, on your terms.
+              A vault for the people you trust.
             </p>
           </div>
 
@@ -54,7 +54,7 @@ export function SiteFooter() {
             <ul className="space-y-0 md:pointer-fine:space-y-3 text-[14px] text-foreground-secondary">
               <li>
                 <Link href="/security" className={linkClass}>
-                  Security architecture
+                  How your vault is protected
                 </Link>
               </li>
               <li>

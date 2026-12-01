@@ -5,7 +5,7 @@ import { SITE_DOCS } from "@/lib/site-docs";
 export const metadata: Metadata = {
   title: "Help center | Dusk",
   description:
-    "How Dusk check-in schedules, reminders, and trusted verifier roles work.",
+    "How Dusk check-in schedules, reminders, and trusted contact roles work.",
 };
 
 export default function HelpCenterPage() {

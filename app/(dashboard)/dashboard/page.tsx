@@ -583,7 +583,7 @@ export default function DashboardPage() {
           }),
         });
         if (!res.ok) throw new Error("We couldn't give that person access to this item. Try again.");
-        setSuccessBanner(`${contact.fullName} will receive "${dec.title}" after release.`);
+        setSuccessBanner(`${contact.fullName} will receive "${dec.title}" when items are sent.`);
       }
       await refreshData();
     } catch (err: unknown) {
@@ -709,7 +709,7 @@ export default function DashboardPage() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
-      setSuccessBanner("Invitation cancelled. The link in their email no longer works.");
+      setSuccessBanner("Invitation canceled. The link in their email no longer works.");
       await refreshData();
     } catch (err: unknown) {
       setErrorBanner(messageFor(err, "We couldn't cancel that invitation. Try again."));

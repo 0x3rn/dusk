@@ -55,13 +55,13 @@ export function AuditTimelineView({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-border">
         <div className="min-w-0">
           <h1 className="text-[28px] sm:text-[32px] font-semibold text-foreground tracking-tight">
-            Audit timeline
+            Activity history
           </h1>
           <p className="text-[14px] sm:text-[15px] text-foreground-secondary mt-1">
-            Everything that has happened on your account: check-ins, changes and releases.
+            Everything that has happened on your account: check-ins, changes, and anything that was sent.
           </p>
           <p className="text-[13px] text-foreground-secondary mt-1">
-            Entries can&apos;t be edited or deleted. Vault contents are never logged.
+            Entries can&apos;t be edited or deleted. Nothing from inside your vault is ever recorded.
           </p>
         </div>
         <div>

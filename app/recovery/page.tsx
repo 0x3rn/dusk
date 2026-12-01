@@ -39,10 +39,10 @@ export default function RecoveryPage() {
               Recovery
             </span>
             <h1 className="text-[28px] sm:text-[36px] font-bold text-foreground tracking-tight">
-              Restoring vault access
+              Getting back into your vault
             </h1>
             <p className="text-[15px] sm:text-[16px] text-foreground-secondary mt-2 leading-relaxed">
-              Your vault is encrypted on your device, so Dusk support and password resets cannot decrypt it. Here is how to regain access with your recovery kit.
+              Dusk can&apos;t open your vault, and neither can a password reset. Only your recovery kit can get you back in.
             </p>
           </div>
 
@@ -54,7 +54,7 @@ export default function RecoveryPage() {
                 Your recovery kit
               </strong>
               <span className="text-foreground">
-                Your vault is encrypted on your device with your master passphrase. Dusk never receives your passphrase or keys. Your recovery kit is the way to restore access if you lose your passphrase.
+                Your vault is encrypted on your device with your vault passphrase. Dusk never receives your passphrase or keys. Your recovery kit is the way to restore access if you lose your passphrase.
               </span>
             </div>
           </div>
@@ -68,7 +68,7 @@ export default function RecoveryPage() {
                   <KeyRound className="w-5 h-5 stroke-[1.75]" />
                 </div>
                 <h2 className="text-[17px] font-semibold text-foreground mb-2">
-                  Forgot your master passphrase?
+                  Forgot your vault passphrase?
                 </h2>
                 <p className="text-[13.5px] text-foreground-secondary leading-relaxed mb-4">
                   Sign in to your Dusk account. In your digital vault, select &quot;Lost your passphrase? Use your recovery kit&quot; and enter your recovery code.
@@ -94,7 +94,7 @@ export default function RecoveryPage() {
                   Beneficiary access link
                 </h2>
                 <p className="text-[13.5px] text-foreground-secondary leading-relaxed mb-4">
-                  If you received an access link after a verified release, open the exact URL provided by the vault owner with the private key fragment intact.
+                  If you were left items, you&apos;ll get an email with a link. Open that exact link, and don&apos;t remove the long code at the end.
                 </p>
               </div>
               <div className="pt-2">
@@ -102,7 +102,7 @@ export default function RecoveryPage() {
                   href="/security"
                   className="w-full inline-flex items-center justify-center h-11 px-4 rounded-[8px] border border-border bg-elevated text-foreground text-[13px] font-medium hover:bg-hover transition-colors"
                 >
-                  Read the beneficiary protocol
+                  How to open what you were left
                 </Link>
               </div>
             </div>
@@ -117,7 +117,7 @@ export default function RecoveryPage() {
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-4 h-4 text-accent-text shrink-0 mt-0.5" />
                 <span>
-                  <strong>JSON bundle:</strong> Search your offline storage for a file named <code className="text-[12px] font-mono px-1.5 py-0.5 rounded bg-elevated text-foreground dark:text-accent-text break-all">dusk-recovery-kit-[timestamp].json</code>.
+                  <strong>Saved file:</strong> look for a file called <code className="text-[12px] font-mono px-1.5 py-0.5 rounded bg-elevated text-foreground dark:text-accent-text break-all">dusk-recovery-kit-[date].json</code> in your downloads or wherever you keep backups.
                 </span>
               </div>
               <div className="flex items-start gap-3">
@@ -129,7 +129,7 @@ export default function RecoveryPage() {
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-4 h-4 text-accent-text shrink-0 mt-0.5" />
                 <span>
-                  <strong>Passphrase vs. password:</strong> Your account password signs you in to Dusk; your master passphrase decrypts your vault on your device.
+                  <strong>Passphrase vs. password:</strong> Your account password signs you in to Dusk; your vault passphrase decrypts your vault on your device.
                 </span>
               </div>
             </div>

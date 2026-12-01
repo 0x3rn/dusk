@@ -33,7 +33,7 @@ export function SecuritySection() {
             Built so Dusk can&apos;t read your vault.
           </h2>
           <p className="text-[16px] sm:text-[17px] text-foreground-secondary leading-[1.65]">
-            Your vault is encrypted on your device before it&apos;s uploaded. Dusk runs your check-ins, verification and release rules without ever being able to read what&apos;s inside. Zero-knowledge means Dusk can&apos;t read your vault, even if asked.
+            Your vault is encrypted on your device before it&apos;s uploaded. Dusk handles your check-ins and the steps that send your items without ever seeing what&apos;s inside. Zero-knowledge means Dusk can&apos;t read your vault, even if asked.
           </p>
         </div>
 
@@ -57,7 +57,7 @@ export function SecuritySection() {
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-border text-[12px] font-mono text-foreground-secondary">
-                Plaintext stays on your device
+                Only you can see what&apos;s inside
               </div>
             </div>
 
@@ -74,7 +74,7 @@ export function SecuritySection() {
                   Dusk&apos;s servers
                 </h3>
                 <p className="text-[14px] text-foreground-secondary leading-[1.6]">
-                  Stores encrypted data, runs your check-ins and enforces your release rules.
+                  Stores encrypted data, runs your check-ins and follows the rules you set for sending.
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-border text-[12px] font-mono text-foreground-secondary">
@@ -95,7 +95,7 @@ export function SecuritySection() {
                   Your beneficiary
                 </h3>
                 <p className="text-[14px] text-foreground-secondary leading-[1.6]">
-                  Gets only the items you assigned, after release is verified.
+                  Gets only the items you assigned, after sending is confirmed.
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-border text-[12px] font-mono text-foreground flex items-center gap-1.5">
@@ -142,7 +142,7 @@ export function SecuritySection() {
             </div>
             <div>
               <h4 className="text-[16px] font-semibold text-foreground mb-1.5">
-                Nothing releases if Dusk is unsure
+                If anything is unclear, nothing is sent
               </h4>
               <p className="text-[14px] text-foreground-secondary leading-[1.6]">
                 Dusk runs the timing and the steps, but can&apos;t open your vault by itself. If any condition isn&apos;t met, access stays locked.
@@ -211,7 +211,7 @@ export function SecuritySection() {
 
             <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 sm:px-8 py-6 space-y-6 text-[14px] text-foreground-secondary leading-relaxed">
               <p className="text-foreground">
-                In short: your vault is locked with keys only you hold. Dusk runs the timers and the release steps, but can&apos;t open your vault on its own.
+                In short: your vault is locked with keys only you hold. Dusk runs the timers and the sending steps, but can&apos;t open your vault on its own.
               </p>
 
               <div>
@@ -219,7 +219,7 @@ export function SecuritySection() {
                   Locked on your device
                 </h4>
                 <p>
-                  Your items are locked in your browser before they are uploaded. The key comes from your master passphrase, which never leaves your device. Dusk stores only scrambled data.
+                  Your items are locked in your browser before they are uploaded. The key comes from your vault passphrase, which never leaves your device. Dusk stores only scrambled data.
                 </p>
               </div>
 
@@ -234,10 +234,10 @@ export function SecuritySection() {
 
               <div>
                 <h4 className="text-[15px] font-semibold text-foreground mb-1.5">
-                  Nothing is released unless every rule is met
+                  Nothing is sent unless every rule is met
                 </h4>
                 <p>
-                  Dusk sends reminders, waits through your grace period, then asks the trusted verifiers you chose. If you check in, a verifier says you are okay, or anything is unclear, nothing is released.
+                  Dusk sends reminders, waits through your waiting period, then asks the trusted contacts you chose. If you check in, a contact says you&apos;re okay, or anything is unclear, nothing is sent.
                 </p>
               </div>
 

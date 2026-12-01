@@ -12,7 +12,7 @@ type Status = "idle" | "working" | "done" | "error";
 const OPTIONS: Array<{ value: Action; title: string; help: string }> = [
   {
     value: "ALIVE",
-    title: "I know they are alive",
+    title: "I know they're okay",
     help: "This stops the process and puts everything back to normal.",
   },
   {
@@ -22,8 +22,8 @@ const OPTIONS: Array<{ value: Action; title: string; help: string }> = [
   },
   {
     value: "APPROVE",
-    title: "I confirm they have died or cannot act",
-    help: "Only choose this if you actually know. It moves the process toward release.",
+    title: "I'm confirming they have passed away, or can no longer make decisions for themselves",
+    help: "Only choose this if you actually know. It moves their plan toward sending the items out.",
   },
 ];
 
@@ -78,7 +78,7 @@ export default function VerifierPage({ params }: { params: Promise<{ token: stri
         ) : (
           <form onSubmit={submit}>
             <h1 className="text-2xl font-bold tracking-tight text-foreground mb-2">
-              Trusted verifier
+              Someone is asking you to confirm
             </h1>
             <p className="text-sm text-foreground-secondary mb-6">
               Someone named you as a person they trust. They have missed their Dusk check-ins.
@@ -135,9 +135,9 @@ export default function VerifierPage({ params }: { params: Promise<{ token: stri
 
                           {action === "APPROVE" && (
                             <Notice tone="error" className="mt-4">
-                              You are about to confirm that this person has died or cannot act. This moves their plan toward
-                              release and can&apos;t be undone from this page. If you are not sure, choose &quot;pause everything&quot;
-                              instead.
+                              You are about to confirm that this person has passed away or can no longer make decisions
+                              for themselves. This moves their plan toward sending the items out and can&apos;t be undone
+                              from this page. If you are not sure, choose &quot;pause everything&quot; instead.
                             </Notice>
                           )}
 

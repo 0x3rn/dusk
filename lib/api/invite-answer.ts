@@ -50,7 +50,7 @@ export async function answerInvitation(req: Request, answer: "accept" | "decline
           error:
             err.reason === "EXPIRED"
               ? "This invitation has expired. Ask the person who invited you to send a new one."
-              : "This invitation link isn't valid. It may have been used already, or the person may have cancelled it.",
+              : "This invitation link isn't valid. It may have been used already, or the person may have canceled it.",
           code: err.reason === "EXPIRED" ? "INVITATION_EXPIRED" : "INVITATION_INVALID",
         },
         { status: err.reason === "EXPIRED" ? 410 : 404 }

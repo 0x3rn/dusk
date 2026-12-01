@@ -9,8 +9,8 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Dusk | Digital estate vault",
-  description: "Dusk is an encrypted vault for your passwords, documents and final wishes, with a careful, step-by-step release process for the people you choose.",
+  title: "Dusk | A vault for the people you trust",
+  description: "Dusk is an encrypted vault for your passwords, documents and final wishes, with a careful, step-by-step process for sending the right things to the people you choose.",
   icons: {
     icon: "/icon.svg",
     shortcut: "/icon.svg",

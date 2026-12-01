@@ -17,22 +17,22 @@ const faqs: FAQItem[] = [
   {
     question: "Can Dusk read my vault?",
     answer:
-      "No. Your vault is encrypted on your device before it's uploaded. Dusk never has your master passphrase, your vault key or your recovery kit, so we can't read your vault, even if we are legally required to.",
+      "No. Your vault is encrypted on your device before it's uploaded. Dusk never has your vault passphrase, your vault key or your recovery kit, so we can't read your vault, even if we are legally required to.",
   },
   {
     question: "What if I'm alive but can't access my account?",
     answer:
-      "Your trusted verifiers can tell Dusk you're okay, which stops the release process. To get back into your vault, use your recovery kit.",
+      "Your trusted contacts can tell Dusk you're okay, which stops the sending process. To get back into your vault, use your recovery kit.",
   },
   {
     question: "Can I choose what each beneficiary receives?",
     answer:
-      "Yes. You assign items to each person. A beneficiary only receives what you assigned to them, and only after release is verified.",
+      "Yes. You assign items to each person. A beneficiary only receives what you assigned to them, and only after sending is confirmed.",
   },
   {
     question: "What if I lose my recovery kit?",
     answer:
-      "Dusk can't recover your vault for you. That is how it stays private. If you still know your master passphrase, you can unlock your vault and make a new kit. If you've lost both, nobody can open the vault, including us.",
+      "Dusk can't recover your vault for you. That is how it stays private. If you still know your vault passphrase, you can unlock your vault and make a new kit. If you've lost both, nobody can open the vault, including us.",
   },
   {
     question: "Does Dusk replace a will or legal estate plan?",
@@ -57,7 +57,7 @@ export function FAQSection() {
             FAQ
           </span>
           <h2 className="text-[28px] sm:text-[34px] lg:text-[38px] font-semibold text-foreground leading-[1.18] tracking-[-0.02em]">
-            Questions people ask first
+            Common questions
           </h2>
         </div>
 

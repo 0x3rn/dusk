@@ -50,7 +50,7 @@ describe("getAuditEventDisplay", () => {
 
   it("falls back to a generic label when the contact is not known", () => {
     const display = getAuditEventDisplay("VERIFIER_CHALLENGE_ISSUED", "not json at all");
-    expect(display.description).toContain("A trusted verifier");
+    expect(display.description).toContain("A trusted contact");
   });
 
   it("does not show the dashboard's built-in pause reason", () => {
@@ -83,22 +83,22 @@ describe("getAuditEventDisplay", () => {
     it("says an invitation was sent again and that the old link stopped working", () => {
       const d = getAuditEventDisplay("CONTACT_REINVITED", meta({ isTrustedVerifier: true }), contacts);
       expect(d.title).toBe("Invitation sent again");
-      expect(d.description).toContain("beneficiary and trusted verifier");
+      expect(d.description).toContain("beneficiary and trusted contact");
       expect(d.description).toContain("earlier link no longer works");
     });
 
-    it("explains accepted, declined, expired and cancelled in plain words", () => {
+    it("explains accepted, declined, expired and canceled in plain words", () => {
       expect(getAuditEventDisplay("CONTACT_INVITE_ACCEPTED", meta(), contacts)).toEqual({
         title: "Invitation accepted",
-        description: "Elena Ruiz accepted as a beneficiary. They can now take part in a release.",
+        description: "Elena Ruiz accepted as a beneficiary. They can now take part in your plan.",
       });
       const declined = getAuditEventDisplay("CONTACT_INVITE_DECLINED", meta({ isBeneficiary: false, isTrustedVerifier: true }), contacts);
       expect(declined.title).toBe("Invitation declined");
-      expect(declined.description).toContain("Elena Ruiz chose not to be a trusted verifier");
+      expect(declined.description).toContain("Elena Ruiz chose not to be a trusted contact");
       const expired = getAuditEventDisplay("CONTACT_INVITE_EXPIRED", meta(), contacts);
       expect(expired.title).toBe("Invitation expired");
       expect(expired.description).toContain("did not accept in time");
-      expect(getAuditEventDisplay("CONTACT_INVITE_CANCELED", meta(), contacts).title).toBe("Invitation cancelled");
+      expect(getAuditEventDisplay("CONTACT_INVITE_CANCELED", meta(), contacts).title).toBe("Invitation canceled");
     });
 
     it("falls back to a neutral name, never raw event codes", () => {

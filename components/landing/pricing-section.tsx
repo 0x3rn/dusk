@@ -13,10 +13,10 @@ interface PricingSectionProps {
 
 const features = [
   "Encrypted vault, locked on your device",
-  "Check-in plan with reminders and a grace period",
-  "Beneficiaries and trusted verifiers",
+  "Check-in plan with reminders and a waiting period",
+  "The people who receive items, and the people who confirm you're okay",
   "Choose what each beneficiary receives",
-  "Recovery kit to get back in if you lose your passphrase",
+  "A recovery kit, so you can get back in if you forget your vault passphrase",
 ];
 
 export function PricingSection({ onCheckout, isLoading = false, error = null }: PricingSectionProps) {

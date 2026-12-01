@@ -154,7 +154,7 @@ export function PeopleAccessView({
             Send {newlyCreatedBeneficiaryKit.contactName} their unlock link
           </h2>
           <p className="text-[14px] text-foreground mt-2 leading-relaxed">
-            This link lets {newlyCreatedBeneficiaryKit.contactName} open the items you give them, but only after Dusk releases them.
+            This link lets {newlyCreatedBeneficiaryKit.contactName} open the items you give them, but only after Dusk sends those items.
             Copy it and send it yourself, for example in a message or in person.
           </p>
           <Notice tone="info" className="mt-3">
@@ -289,7 +289,7 @@ export function PeopleAccessView({
                     Beneficiary
                   </span>
                   <span className="block text-[13px] text-foreground-secondary">
-                    Receives only the items you give them, and only after release is confirmed.
+                    Receives only the items you give them, and only after sending is confirmed.
                   </span>
                 </div>
               </label>
@@ -303,10 +303,10 @@ export function PeopleAccessView({
                 />
                 <div>
                   <span className="block text-[14px] font-medium text-foreground">
-                    Trusted verifier
+                    Trusted contact
                   </span>
                   <span className="block text-[13px] text-foreground-secondary">
-                    Confirms you are okay, or that a release is real. Never sees your items unless they are also a beneficiary.
+                    Confirms you&apos;re okay, or that it really is time. Never sees your items unless they are also a beneficiary.
                   </span>
                 </div>
               </label>
@@ -352,7 +352,7 @@ export function PeopleAccessView({
                 aria-pressed={activeTab === "verifiers"}
                 className={`text-[14px] min-h-10 px-3 py-1.5 rounded-[8px] transition-colors font-medium border ${ activeTab === "verifiers" ? "bg-accent-surface text-accent-text border-brand/25 font-semibold" : "border-transparent text-foreground-secondary hover:text-foreground" }`}
               >
-                Trusted verifiers ({verifiers.length})
+                Trusted contacts ({verifiers.length})
               </button>
             </div>
           </div>
@@ -366,7 +366,7 @@ export function PeopleAccessView({
               </p>
               <p className="text-[14px]">
                 {contacts.length === 0
-                  ? "Add at least one trusted verifier and one beneficiary so your plan can work."
+                  ? "Add at least one trusted contact and one beneficiary so your plan can work."
                   : "Choose another group above, or add someone new."}
               </p>
             </div>
@@ -396,7 +396,7 @@ export function PeopleAccessView({
                           )}
                           {contact.isTrustedVerifier && (
                             <span className="px-2 py-0.5 rounded-[4px] bg-elevated border border-border text-foreground-secondary text-xs font-medium">
-                              Trusted verifier
+                              Trusted contact
                             </span>
                           )}
                         </div>
@@ -517,18 +517,18 @@ function InvitationStatus({ contact, state }: { contact: ContactData; state: Inv
   let detail: string;
   if (state === "ACCEPTED") {
     detail = contact.verifiedAt
-      ? `Accepted on ${formatDate(contact.verifiedAt)}. They can take part in a release.`
-      : "They can take part in a release.";
+      ? `Accepted on ${formatDate(contact.verifiedAt)}. They can take part in your plan.`
+      : "They can take part in your plan.";
   } else if (notSent) {
     detail = "We couldn't send the invitation. Try again.";
   } else if (state === "WAITING") {
-    detail = `Invitation emailed${contact.inviteExpiresAt ? `. The link works until ${formatDate(contact.inviteExpiresAt)}` : ""}. They can't take part in a release until they accept.`;
+    detail = `Invitation emailed${contact.inviteExpiresAt ? `. The link works until ${formatDate(contact.inviteExpiresAt)}` : ""}. They can't take part until they accept.`;
   } else if (state === "EXPIRED") {
     detail = `The invitation ${contact.inviteExpiresAt ? `expired on ${formatDate(contact.inviteExpiresAt)}` : "expired"}. They can't take part until you send a new one.`;
   } else if (state === "DECLINED") {
     detail = "They chose not to take part, so they will never be asked to confirm anything or receive items. They won't be asked again unless you add them again.";
   } else {
-    detail = "They can't take part in a release right now.";
+    detail = "They can't take part right now.";
   }
 
   return (

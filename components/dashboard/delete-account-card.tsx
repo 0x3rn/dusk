@@ -29,7 +29,7 @@ function ReleaseWarning({ impact }: { impact: DisplayedImpact }) {
   if (impact === "RELEASED") {
     return (
       <Notice tone="error">
-        <p className="font-semibold">Your plan has already been released.</p>
+        <p className="font-semibold">Your items have already been sent.</p>
         <p className="mt-1 font-normal">
           The people you named may already have been emailed, and may be opening their items right now. If you delete
           your account, everything they have not opened yet is destroyed and their links stop working straight away.
@@ -41,10 +41,10 @@ function ReleaseWarning({ impact }: { impact: DisplayedImpact }) {
   if (impact === "IN_PROGRESS") {
     return (
       <Notice tone="error">
-        <p className="font-semibold">A release is under way for your plan.</p>
+        <p className="font-semibold">The process to send your items has started.</p>
         <p className="mt-1 font-normal">
           You missed check-ins, so Dusk has started asking the people you chose to confirm. If you delete your account,
-          that stops. Nobody is told and nothing is released, so the people you named receive nothing. If you are
+          that stops. Nobody is told and nothing is sent, so the people you named receive nothing. If you are
           fine and want to keep your plan, don&apos;t delete: check in instead.
         </p>
       </Notice>
@@ -53,9 +53,9 @@ function ReleaseWarning({ impact }: { impact: DisplayedImpact }) {
   if (impact === "UNKNOWN") {
     return (
       <Notice tone="error">
-        <p className="font-semibold">We couldn&apos;t check whether a release is under way.</p>
+        <p className="font-semibold">We couldn&apos;t check whether sending has started.</p>
         <p className="mt-1 font-normal">
-          If one has started or has finished, deleting your account stops it, and the people you named lose access to
+          If sending has started or finished, deleting your account stops it, and the people you named lose access to
           anything they have not opened yet.
         </p>
       </Notice>

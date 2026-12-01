@@ -67,11 +67,11 @@ export function contactInvitationCopy(variables: Record<string, unknown>): Copy 
 
   const roles = { isBeneficiary, isTrustedVerifier };
   const role = roleSummary(roles);
-  const details = [...roleExplanations(owner, roles), acceptMeaning(owner), DECLINE_HINT];
+  const details = [...roleExplanations(roles), acceptMeaning(owner), DECLINE_HINT];
 
   return {
     subject: `${owner} has asked you to be ${role} on Dusk`,
-    intro: `${owner} has asked you to be ${role} on Dusk. Dusk is a secure place to keep important documents and final wishes for the people someone trusts.`,
+    intro: `${owner} has asked you to be ${role} on Dusk. Dusk is a secure place where someone keeps the things their family will need if something happens to them.`,
     details,
     actionLabel: "Read the invitation",
     outro: `If you were not expecting this, you can ignore it. The link works once and stops working after ${days} days.`,
@@ -83,7 +83,7 @@ const COPY: Record<NotificationTemplateKey, Copy> = {
     subject: "Dusk check-in reminder",
     intro: "It is almost time for your Dusk check-in. One click tells us you are okay.",
     actionLabel: "I'm okay, check me in",
-    outro: "If you did not expect this, you can ignore it. Nothing is released from one missed reminder.",
+    outro: "If you did not expect this, you can ignore it. Nothing is sent from one missed reminder.",
   },
   MISSED_CHECKIN_ESCALATION: {
     subject: "URGENT: Dusk missed check-in warning",
@@ -93,7 +93,7 @@ const COPY: Record<NotificationTemplateKey, Copy> = {
     outro: "Checking in cancels the process and puts everything back to normal.",
   },
   BENEFICIARY_INVITATION: {
-    subject: "You've been added to a Dusk release plan",
+    subject: "You've been added to a Dusk plan",
     intro: "Someone you know chose you to receive their Dusk vault items if something happens to them.",
     actionLabel: "Accept the invitation",
     outro: "You do not need to do anything else for now. Nothing is shared until a careful, staged check is complete.",
@@ -106,16 +106,16 @@ const COPY: Record<NotificationTemplateKey, Copy> = {
     outro: "If you were not expecting this, you can ignore it.",
   },
   TRUSTED_VERIFIER_CHALLENGE: {
-    subject: "Action required: Dusk trusted verifier check",
+    subject: "ACTION REQUIRED: Confirm the status of someone you know",
     intro:
-      "The person who named you as a trusted verifier has missed their Dusk check-ins. Please tell us what you know.",
-    actionLabel: "Open the verifier page",
+      "Someone named you as one of the people who can confirm they're okay. They have missed their Dusk check-ins. Please tell us what you know.",
+    actionLabel: "Open the confirmation page",
     outro:
       "Only confirm what you actually know. If you know they are alive, say so and the process stops.",
   },
   RELEASE_PACKAGE_READY: {
-    subject: "Dusk release package ready",
-    intro: "A Dusk release was authorised and items were set aside for you. The link works once.",
+    subject: "Items have been left for you",
+    intro: "Items were left for you. Dusk has sent you the link to open them. It works once.",
     actionLabel: "Open your package",
     outro: "The items open only on your device with your private key. Dusk cannot read them.",
   },

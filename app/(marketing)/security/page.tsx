@@ -30,19 +30,19 @@ const SECTION_LINKS = [
 const WHO_SEES_WHAT: ReadonlyArray<{ who: string; sees: string }> = [
   {
     who: "You",
-    sees: "Everything in your vault, once you unlock it on your own device with your master passphrase.",
+    sees: "Everything in your vault, once you unlock it on your own device with your vault passphrase.",
   },
   {
     who: "Dusk and the companies that help us run it",
-    sees: "Scrambled data they cannot open, plus the facts listed above. Never your titles, notes, passwords, folder names or master passphrase.",
+    sees: "Scrambled data they cannot open, plus the facts listed above. Never your titles, notes, passwords, folder names or vault passphrase.",
   },
   {
-    who: "Your trusted verifiers",
-    sees: "A request to confirm that you are okay, or that a release is real. They never receive anything from your vault.",
+    who: "Your trusted contacts",
+    sees: "A request to confirm that you are okay, or that it really is time. They never receive anything from your vault.",
   },
   {
     who: "Your beneficiaries",
-    sees: "Only the items you set aside for them, and only after a release is confirmed. They open those on their own device with the private link you gave them. Items you did not set aside for them stay locked, even to them.",
+    sees: "Only the items you set aside for them, and only after sending is confirmed. They open those on their own device with the private link you gave them. Items you did not set aside for them stay locked, even to them.",
   },
 ];
 
@@ -52,19 +52,19 @@ const STEPS: ReadonlyArray<{ title: string; text: string }> = [
     text: "Before your check-in is due, Dusk emails you a reminder with a link. Opening the link is your check-in, and your timer starts again.",
   },
   {
-    title: "A grace period",
+    title: "A waiting period",
     text: "If the date passes, you get extra time and more reminders. You choose how long; the default is 14 days. Nobody else is contacted yet.",
   },
   {
     title: "Final warnings",
-    text: "After the grace period, Dusk sends stronger warnings for 7 more days. It will not go on until several reminders have been sent and at least one was delivered, so an email problem on our side can never start a release.",
+    text: "After the waiting period, Dusk sends stronger warnings for 7 more days. It will not go on until several reminders have been sent and at least one was delivered, so an email problem on our side can never send anything.",
   },
   {
-    title: "Your trusted verifiers are asked",
-    text: "Only now does Dusk contact the verifiers you chose. Each gets a private link to say either that you are okay, or that a release is real. If any verifier says you are okay, the process stops. You decide how many must agree; the default is one.",
+    title: "Your trusted contacts are asked",
+    text: "Only now does Dusk contact the people you chose. Each gets a private link to say either that you are okay, or that it really is time. If any contact says you're okay, the process stops. You decide how many must agree; the default is one.",
   },
   {
-    title: "Release, only if every rule is met",
+    title: "Send only if every rule is met",
     text: "Each beneficiary is then emailed an access link that works once and expires after 48 hours. They also need the private link you gave them, and they can open only the items you set aside for them.",
   },
 ];
@@ -118,7 +118,7 @@ export default async function SecurityPage() {
                   href="/register"
                   className="bg-brand text-on-brand hover:bg-brand-hover font-semibold transition-colors px-4 sm:px-5 min-h-11 inline-flex items-center whitespace-nowrap rounded-md text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                 >
-                  Get Dusk
+                  Create your vault
                 </Link>
               </>
             )}
@@ -158,7 +158,7 @@ export default async function SecurityPage() {
           <SectionHeading id="what-is-protected">What is protected</SectionHeading>
           <p className={body}>
             Everything you put in your vault is locked on your own device before it is sent to us. The key that locks it is
-            made from your master passphrase, and your passphrase never leaves your device. What we store is scrambled text
+            made from your vault passphrase, and your passphrase never leaves your device. What we store is scrambled text
             that only your passphrase can turn back into words.
           </p>
           <ul className="list-disc pl-5 space-y-3 text-[16px] leading-relaxed text-foreground-secondary marker:text-foreground-muted">
@@ -198,8 +198,8 @@ export default async function SecurityPage() {
           <SectionHeading id="if-you-stop-checking-in">What happens if you stop checking in</SectionHeading>
           <p className={body}>
             <strong className="text-foreground">A missed email is not proof that something has happened to you.</strong>{" "}
-            Dusk never releases anything just because a timer ran out. These steps come in order, and you can stop the whole
-            process at any point before release by checking in.
+            Dusk never sends anything just because a timer ran out. These steps come in order, and you can stop the whole
+            process at any point before anything is sent by checking in.
           </p>
           <ol className="space-y-4">
             {STEPS.map((step, index) => (
@@ -221,10 +221,10 @@ export default async function SecurityPage() {
             ))}
           </ol>
           <div className="rounded-xl border border-border bg-card p-5 space-y-2">
-            <h3 className="text-[17px] font-semibold text-foreground">If anything is unclear, nothing is released</h3>
+            <h3 className="text-[17px] font-semibold text-foreground">If anything is unclear, nothing is sent</h3>
             <p className={body}>
-              Every one of these stops a release: you check in, a verifier says you are okay, you or a verifier puts it on
-              hold, you pause your plan, or too few verifiers agree. If an email service has a problem, the process waits
+              Every one of these stops sending: you check in, a contact says you&apos;re okay, you or a contact pauses it,
+              you pause your plan, or too few contacts agree. If an email service has a problem, the process waits
               instead of moving forward.
             </p>
           </div>

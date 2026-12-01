@@ -106,8 +106,8 @@ describe("placeholder constants", () => {
 });
 
 describe("last updated", () => {
-  it("is 11 November 2026 on the privacy policy and the terms", () => {
-    expect(LEGAL_LAST_UPDATED).toBe("11 November 2026");
+  it("is 1 December 2026 on the privacy policy and the terms", () => {
+    expect(LEGAL_LAST_UPDATED).toBe("1 December 2026");
     expect(SITE_DOCS["privacy-policy"].lastUpdated).toBe(LEGAL_LAST_UPDATED);
     expect(SITE_DOCS["terms-of-service"].lastUpdated).toBe(LEGAL_LAST_UPDATED);
   });
@@ -133,7 +133,7 @@ describe("privacy policy", () => {
     expect(section).toMatch(/while your account is active/i);
     expect(section).toMatch(/Security, activity and message records/);
     expect(section).toMatch(/once they are 12 months old/);
-    expect(section).toMatch(/12 months after the release/);
+    expect(section).toMatch(/12 months after it was sent/);
     expect(section).toMatch(/tax law/i);
     expect(section).toMatch(/backups age out within 30 days/i);
     expect(section).toMatch(/within 30 days of your request/);
@@ -179,7 +179,7 @@ describe("terms of service", () => {
   const text = textOf("terms-of-service");
 
   it("says Dusk is not a legal will, matching the wording used elsewhere in the product", () => {
-    expect(LEGAL_SCOPE_AND_ESTATE_DISCLAIMER.notALegalWillHeadline).toMatch(/NOT a legal will/);
+    expect(LEGAL_SCOPE_AND_ESTATE_DISCLAIMER.notALegalWillHeadline).toMatch(/not a will/i);
     expect(text).toMatch(/not a legal will/i);
     expect(text).toMatch(/does not transfer ownership/i);
   });
@@ -191,16 +191,16 @@ describe("terms of service", () => {
     expect(htmlOf("terms-of-service")).toContain('id="lifetime-purchase"');
   });
 
-  it("says you can delete your account yourself, and what that does to a release", () => {
+  it("says you can delete your account yourself, and what that does to sending", () => {
     expect(text).toMatch(/You can delete your account yourself at any time: sign in, open Settings, and choose Delete account/);
     expect(text).toMatch(/If you can't sign in, you can ask us by email/);
     expect(text).toMatch(/deleting your account stops it/);
   });
 
-  it("covers lost keys, acceptable use, release limits, changes and governing law", () => {
-    expect(text).toMatch(/can't recover a lost\s+master passphrase or a lost recovery code/i);
+  it("covers lost keys, acceptable use, sending limits, changes and governing law", () => {
+    expect(text).toMatch(/can't recover a lost\s+vault passphrase or a lost recovery code/i);
     expect(text).toMatch(/What you may not do/);
-    expect(text).toMatch(/How a release works, and its limits/);
+    expect(text).toMatch(/How sending works, and its limits/);
     expect(text).toMatch(/can't check whether you are alive/i);
     expect(text).toMatch(/Changes to these terms/);
     expect(text).toMatch(/Which law applies/);

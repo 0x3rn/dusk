@@ -144,7 +144,7 @@ export class ReleaseVerificationService {
     const parsed = VerifierApprovalInputSchema.safeParse(rawInput);
     if (!parsed.success) {
       throw new ValidationError(
-        parsed.error.issues[0]?.message ?? "Invalid verifier approval input."
+        parsed.error.issues[0]?.message ?? "Invalid contact approval input."
       );
     }
     const input = parsed.data;
@@ -160,18 +160,18 @@ export class ReleaseVerificationService {
 
     if (schedule.state !== "VERIFICATION_REQUIRED") {
       throw new ValidationError(
-        `Release approvals can only be submitted when schedule is in VERIFICATION_REQUIRED state (current: ${schedule.state}).`
+        "Approvals can only be submitted while the plan is waiting for contacts to confirm."
       );
     }
 
     const contact = await this.store.findContactById(input.contactId);
     if (!contact || contact.userId !== schedule.userId) {
-      throw new AuthorizationError("Contact does not belong to this estate.");
+      throw new AuthorizationError("Contact does not belong to this plan.");
     }
 
     if (!canParticipateInReleaseVerification(contact)) {
       throw new AuthorizationError(
-        "Contact is not a verified Trusted Verifier and cannot approve release."
+        "Contact is not a verified trusted contact and cannot approve sending."
       );
     }
 
@@ -266,7 +266,7 @@ export class ReleaseVerificationService {
         !canParticipateInReleaseVerification(contact)
       ) {
         throw new AuthorizationError(
-          "Only the owner or a verified Trusted Verifier can place a Release Hold."
+          "Only the owner or a verified trusted contact can pause sending."
         );
       }
     }

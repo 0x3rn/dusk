@@ -5,7 +5,7 @@ const categories = [
   {
     icon: KeyRound,
     title: "Account access",
-    description: "Credentials, account recovery instructions, and access notes.",
+    description: "Passwords, login details, and how to get back into each account.",
   },
   {
     icon: Coins,

@@ -16,13 +16,13 @@ export function HeroSection({ isAuthenticated = false }: HeroSectionProps) {
             {/* Eyebrow */}
             <div className="mb-4">
               <span className="text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.08em] text-foreground-secondary">
-                Digital estate vault
+                A vault for the people you love
               </span>
             </div>
 
             {/* Headline */}
             <h1 className="text-[38px] sm:text-5xl lg:text-[60px] font-semibold text-foreground leading-[1.08] tracking-[-0.03em] mb-6">
-              Make sure the right people can open your digital life when you can&apos;t.
+              Make sure the people you trust can reach what you leave behind.
             </h1>
 
             {/* Body */}

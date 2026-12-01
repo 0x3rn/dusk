@@ -39,34 +39,34 @@ const RELEASE_STEPS: ReadonlyArray<{ plain: string; state: string; rule: string 
     rule: "Normal countdown to your next check-in. A reminder email goes out before the due date. Any check-in resets the timer.",
   },
   {
-    plain: "Grace period",
+    plain: "Waiting period",
     state: "GRACE_PERIOD",
     rule: "The due date has passed. A buffer you set (14 days by default) with more reminders. It moves on only after at least one reminder has been sent.",
   },
   {
     plain: "Final warnings",
     state: "ESCALATION_PENDING",
-    rule: "Seven more days of stronger reminders. It moves on only when enough reminders were sent (3 by default, never fewer than 2) and at least one is confirmed delivered, so an email outage cannot start a release.",
+    rule: "Seven more days of stronger reminders. It moves on only when enough reminders were sent (3 by default, never fewer than 2) and at least one is confirmed delivered, so an email outage cannot send anything.",
   },
   {
-    plain: "Asking your trusted verifiers",
+    plain: "Asking your trusted contacts",
     state: "VERIFICATION_REQUIRED",
-    rule: "Each verifier gets a private link that lasts 14 days. They can say you are alive (this stops the process) or approve the release. The number of different verifiers who must approve is your setting (1 by default).",
+    rule: "Each contact gets a private link that lasts 14 days. They can say you are alive (this stops the process) or approve sending. The number of different contacts who must approve is your setting (1 by default).",
   },
   {
     plain: "On hold",
     state: "RELEASE_HOLD",
-    rule: "You or a verifier froze the process. Nothing can be released until it is lifted.",
+    rule: "You or a contact froze the process. Nothing can be sent until it is lifted.",
   },
   {
-    plain: "Released",
+    plain: "Sent",
     state: "RELEASED",
     rule: "Every rule below passed. Each beneficiary is emailed a single-use access link that lasts 48 hours.",
   },
   {
     plain: "Paused or stopped",
     state: "PAUSED, CANCELED",
-    rule: "You paused the plan, or cancelled a false alarm. No release can happen from these states.",
+    rule: "You paused the plan, or canceled a false alarm. Nothing can be sent from these states.",
   },
 ];
 
@@ -93,7 +93,7 @@ export function TechnicalDetails() {
           <div className="rounded-2xl border border-brand/25 bg-accent-surface/40 p-5 space-y-3 min-w-0">
             <h4 className="font-semibold text-foreground">Stays on your device</h4>
             <ul className="list-disc pl-5 space-y-1.5 text-[15px] text-foreground-secondary marker:text-foreground-muted">
-              <li>Your master passphrase</li>
+              <li>Your vault passphrase</li>
               <li>The vault master key, and every item and file key, unwrapped</li>
               <li>Titles, credentials, notes, file names and folder names, as plain text</li>
               <li>Your recovery code</li>
@@ -124,7 +124,7 @@ export function TechnicalDetails() {
           aria-label="Key hierarchy diagram"
           className="overflow-x-auto rounded-2xl border border-border bg-card p-4 font-mono text-xs leading-relaxed text-muted-foreground sm:text-sm"
         >
-          {`[master passphrase] + [random salt, 16 bytes or more]
+          {`[vault passphrase] + [random salt, 16 bytes or more]
   └─ Argon2id (new vaults)  or  PBKDF2-HMAC-SHA256, 600,000 iterations (earlier vaults)
        └─ 256-bit passphrase key
             └─ AES-256-GCM wraps ─► 256-bit vault master key (VMK)
@@ -150,7 +150,7 @@ export function TechnicalDetails() {
             checks them first. It refuses anything weaker than Dusk&apos;s own defaults, and anything heavy enough to freeze
             a phone.
           </li>
-          <li>A new master passphrase must have at least 12 characters. Unlocking never checks length, so older vaults still open.</li>
+          <li>A new vault passphrase must have at least 12 characters. Unlocking never checks length, so older vaults still open.</li>
         </Bullets>
       </Sub>
 
@@ -196,7 +196,7 @@ export function TechnicalDetails() {
         </Bullets>
       </Sub>
 
-      <Sub id="release-rules" title="Release rules in detail">
+      <Sub id="release-rules" title="Sending rules in detail">
         <P>
           A scheduler runs every 15 minutes. Each step it takes is keyed in the database, so a repeated or late run changes
           nothing twice. The names below are the internal state names used in our code and logs.
@@ -211,10 +211,10 @@ export function TechnicalDetails() {
           ))}
         </ul>
         <P>
-          The final release check <strong className="text-foreground">fails closed</strong>: if any condition is missing or
-          unclear, the answer is no. It refuses unless all of these are true: the plan is in the verification stage; the grace
-          period has passed; enough reminders were sent and at least one was confirmed delivered; enough different verifiers
-          approved; nobody has placed a hold or said you are alive; the plan is not paused or cancelled; and you have not
+          The final check before sending <strong className="text-foreground">fails closed</strong>: if any condition is missing or
+          unclear, the answer is no. It refuses unless all of these are true: the plan is in the verification stage; the waiting
+          period has passed; enough reminders were sent and at least one was confirmed delivered; enough different contacts
+          approved; nobody has placed a hold or said you are alive; the plan is not paused or canceled; and you have not
           checked in since the due date.
         </P>
       </Sub>
@@ -222,7 +222,7 @@ export function TechnicalDetails() {
       <Sub title="Links and tokens">
         <Bullets>
           <li>Links are random 256-bit values. Only their SHA-256 digest is stored, so a copy of the database holds no usable link.</li>
-          <li>Check-in links expire after 72 hours and work once. Verifier links expire after 14 days.</li>
+          <li>Check-in links expire after 72 hours and work once. Contact links expire after 14 days.</li>
           <li>Beneficiary access links expire after 48 hours and work once, and are tied to one person.</li>
           <li>Opening and answering links is rate limited, so guessing is impractical.</li>
         </Bullets>

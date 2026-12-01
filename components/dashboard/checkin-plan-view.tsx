@@ -72,7 +72,7 @@ export function CheckinPlanView({
           Check-in plan
         </h1>
         <p className="text-[14px] sm:text-[15px] text-foreground-secondary mt-1">
-          Choose how often you check in, and how long Dusk waits after a missed check-in before it contacts your trusted verifiers.
+          Choose how often you check in, and how long Dusk waits after a missed check-in before it asks your trusted contacts.
         </p>
       </div>
 
@@ -114,13 +114,13 @@ export function CheckinPlanView({
 
           <div>
             <span className="block text-xs font-semibold uppercase tracking-wider text-foreground-secondary mb-1">
-              Grace period
+              Waiting period
             </span>
             <span className="font-semibold text-foreground tabular-nums">
               {schedule?.gracePeriodDays || 14} days
             </span>
             <p className="text-[13px] text-foreground-secondary mt-0.5">
-              Extra time after a missed check-in, before Dusk contacts your trusted verifiers.
+              Extra time after a missed check-in, before Dusk asks your trusted contacts.
             </p>
           </div>
 
@@ -176,7 +176,7 @@ export function CheckinPlanView({
 
             <div>
               <label htmlFor="plan-grace" className={fieldLabelClass}>
-                Grace period (days)
+                Waiting period (days)
               </label>
               <input
                 id="plan-grace"
@@ -206,7 +206,7 @@ export function CheckinPlanView({
             <div className="flex items-start gap-2.5">
               <BellRing className="w-4 h-4 text-accent-text shrink-0 mt-0.5" aria-hidden="true" />
               <div>
-                <strong className="text-foreground">If you miss one:</strong> when the grace period ends, Dusk contacts your trusted verifiers. Nothing is sent to anyone until they confirm.
+                <strong className="text-foreground">If you miss one:</strong> when the waiting period ends, Dusk asks your trusted contacts. Nothing is sent to anyone until they confirm.
               </div>
             </div>
           </div>
@@ -235,7 +235,7 @@ export function CheckinPlanView({
                 Pause check-ins
               </h3>
               <p className="text-[13px] text-foreground-secondary leading-relaxed max-w-xl">
-                Stop reminders and the release process for 30 days, for example while you travel or are in hospital. Pausing doesn&apos;t give anyone access to your vault. Checking in resumes your plan.
+                Stop reminders and the sending process for 30 days, for example while you travel or are in hospital. Pausing doesn&apos;t give anyone access to your vault. Checking in resumes your plan.
               </p>
             </div>
           </div>
@@ -255,7 +255,7 @@ export function CheckinPlanView({
               <ConfirmAction
                 tone="default"
                 title="Pause check-ins for 30 days?"
-                description="While paused, Dusk won't send reminders or start the release process. Checking in again resumes your plan."
+                description="While paused, Dusk won't send reminders or start the sending process. Checking in again resumes your plan."
                 confirmLabel="Pause for 30 days"
                 pendingLabel="Pausing..."
                 cancelLabel="Don't pause"

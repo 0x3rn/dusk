@@ -304,7 +304,7 @@ export class EscalationService {
 
     if (schedule.state === "RELEASED") {
       throw new ValidationError(
-        "Cannot cancel false trigger after estate has already been released."
+        "Cannot stop it after items have already been sent."
       );
     }
 
@@ -396,7 +396,7 @@ export class EscalationService {
 
     if (!canParticipateInReleaseVerification(contact)) {
       throw new AuthorizationError(
-        "Only verified Trusted Verifier contacts can submit an alive attestation."
+        "Only verified trusted contacts can confirm you're okay."
       );
     }
 
@@ -493,7 +493,7 @@ export class EscalationService {
     );
 
     if (schedule.state === "RELEASED") {
-      throw new ValidationError("Cannot pause an already released schedule.");
+      throw new ValidationError("Cannot pause a plan whose items have already been sent.");
     }
 
     const pausedUntil = new Date(

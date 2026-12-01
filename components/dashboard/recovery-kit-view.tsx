@@ -151,7 +151,7 @@ export function RecoveryKitView({
 
         {activeArtifact ? (
           <div className="space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 text-[14px]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-[14px]">
               <div>
                 <span className="block text-xs font-semibold uppercase tracking-wider text-foreground-secondary mb-1">
                   Kit ID
@@ -161,18 +161,6 @@ export function RecoveryKitView({
                 </span>
                 <p className="text-[13px] text-foreground-secondary mt-0.5">
                   Check that this matches the ID printed on your kit.
-                </p>
-              </div>
-
-              <div>
-                <span className="block text-xs font-semibold uppercase tracking-wider text-foreground-secondary mb-1">
-                  Kit version
-                </span>
-                <span className="font-semibold text-foreground tabular-nums">
-                  Version {activeArtifact.keyVersion}
-                </span>
-                <p className="text-[13px] text-foreground-secondary mt-0.5">
-                  If you change your vault keys, make a new kit.
                 </p>
               </div>
 

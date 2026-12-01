@@ -28,7 +28,7 @@ export const ContactRoleSchema = z
   })
   .refine((r) => r.isBeneficiary || r.isTrustedVerifier, {
     message:
-      "A contact must have at least one role: beneficiary, trusted verifier, or both.",
+      "A contact must have at least one role: beneficiary, trusted contact, or both.",
   });
 
 export const CreateContactInputSchema = z
@@ -44,7 +44,7 @@ export const CreateContactInputSchema = z
   })
   .refine((c) => c.isBeneficiary || c.isTrustedVerifier, {
     message:
-      "A contact must be a beneficiary, a trusted verifier, or both.",
+      "A contact must be a beneficiary, a trusted contact, or both.",
   });
 
 export const DEFAULT_KEY_ALGORITHM = "ECDH-P256-HKDF-AES256GCM";
@@ -370,7 +370,7 @@ export class ContactService {
       "Contact"
     );
     if (contact.status !== "PENDING_INVITE" && contact.status !== "DECLINED") {
-      throw new ValidationError("Only an invitation that has not been accepted can be cancelled.");
+      throw new ValidationError("Only an invitation that has not been accepted can be canceled.");
     }
 
     const updated = await this.store.updateContact(contact.id, {

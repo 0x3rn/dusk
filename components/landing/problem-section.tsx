@@ -11,7 +11,7 @@ export function ProblemSection() {
             The problem
           </span>
           <h2 className="text-[28px] sm:text-[34px] lg:text-[38px] font-semibold text-foreground leading-[1.18] tracking-[-0.02em] mb-5">
-            Your digital life doesn&apos;t come with a handover plan.
+            Nobody tells your family what you have or where to find it.
           </h2>
           <p className="text-[16px] sm:text-[17px] text-foreground-secondary leading-[1.65]">
             Your life is spread across accounts, devices, documents, and digital assets. If something happens to you, the people you trust may not know what exists, where to find it, or what you wanted them to do.
@@ -26,10 +26,10 @@ export function ProblemSection() {
               <KeyRound className="w-5 h-5 stroke-[1.75]" />
             </div>
             <h3 className="text-[18px] sm:text-[19px] font-semibold text-foreground mb-3">
-              The information exists.
+              The details already exist. They&apos;re just scattered.
             </h3>
             <p className="text-[15px] sm:text-[15.5px] text-foreground-secondary leading-[1.65]">
-              Passwords, private documents, recovery phrases, and instructions are scattered across accounts and devices.
+              Passwords, private documents, recovery phrases, and instructions are spread across accounts and devices.
             </p>
           </div>
 
@@ -39,10 +39,10 @@ export function ProblemSection() {
               <Users className="w-5 h-5 stroke-[1.75]" />
             </div>
             <h3 className="text-[18px] sm:text-[19px] font-semibold text-foreground mb-3">
-              The people matter.
+              The right people need the right parts.
             </h3>
             <p className="text-[15px] sm:text-[15.5px] text-foreground-secondary leading-[1.65]">
-              Your family, trusted verifiers, or chosen beneficiaries may need specific information, not unrestricted access to everything.
+              Your family and the people you choose may need a few specific things — not the keys to everything.
             </p>
           </div>
 
@@ -52,7 +52,7 @@ export function ProblemSection() {
               <Clock className="w-5 h-5 stroke-[1.75]" />
             </div>
             <h3 className="text-[18px] sm:text-[19px] font-semibold text-foreground mb-3">
-              The timing matters.
+              Too early is dangerous. Too late is no help to anyone.
             </h3>
             <p className="text-[15px] sm:text-[15.5px] text-foreground-secondary leading-[1.65]">
               Sharing sensitive information too early is dangerous. Waiting indefinitely can be just as costly.
@@ -63,7 +63,7 @@ export function ProblemSection() {
         {/* Closing Editorial Line */}
         <div className="mt-16 pt-8 border-t border-border">
           <p className="text-[16px] sm:text-[17px] font-medium text-foreground">
-            Dusk gives your digital estate a plan, without requiring you to surrender your privacy today.
+            Dusk gives you a plan for all of it, without handing your privacy to anyone today.
           </p>
         </div>
       </div>

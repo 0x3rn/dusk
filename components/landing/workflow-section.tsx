@@ -3,7 +3,7 @@ import React from "react";
 const steps = [
   {
     number: "01",
-    title: "Secure your information",
+    title: "Put your important things in one place",
     description:
       "Add your passwords, documents, notes and instructions to a vault that's encrypted on your device.",
     tag: "Encrypted on your device",
@@ -12,28 +12,28 @@ const steps = [
     number: "02",
     title: "Choose who gets what",
     description:
-      "Assign items to each beneficiary. Add trusted verifiers separately. They help confirm things but don't receive your items.",
+      "Choose who gets each item. Add the people who can confirm you're okay — they never receive your items.",
     tag: "Access per person",
   },
   {
     number: "03",
     title: "Set your check-in plan",
     description:
-      "Choose how often you check in, how many reminders you get, and how long the grace period lasts.",
+      "Choose how often you check in, how many reminders you get, and how long Dusk waits before it acts.",
     tag: "Your schedule",
   },
   {
     number: "04",
-    title: "Verify before release",
+    title: "Check before anything is sent",
     description:
-      "If you miss a check-in, Dusk sends reminders, then contacts your trusted verifiers. You can cancel by checking in.",
+      "If you miss a check-in, Dusk sends reminders, then asks the people you chose to confirm. You can stop it by checking in.",
     tag: "Step by step",
   },
   {
     number: "05",
     title: "Send each person their items",
     description:
-      "When every condition is met, each beneficiary gets only the items you assigned to them.",
+      "When every check passes, each person gets only what you chose for them.",
     tag: "Only after verification",
   },
 ];
@@ -51,7 +51,7 @@ export function WorkflowSection() {
             If you stop checking in, Dusk follows the plan you set.
           </h2>
           <p className="text-[16px] sm:text-[17px] text-foreground-secondary leading-[1.65]">
-            A missed check-in starts a process. It never releases anything on its own. Dusk gives you time to respond, follows the verification rules you set, and only moves forward when every condition is met.
+            A missed check-in starts a countdown, not a delivery. Nothing is sent on its own. Dusk gives you time to respond, follows the verification rules you set, and only moves forward when every condition is met.
           </p>
         </div>
 

@@ -176,7 +176,7 @@ export function DigitalVaultView({
               <KeyRound className="w-6 h-6 stroke-[1.75]" aria-hidden="true" />
             </div>
             <h2 className="text-[20px] font-semibold text-foreground mb-2">
-              Create your master passphrase
+              Create your vault passphrase
             </h2>
             <p className="text-[14px] text-foreground-secondary mb-5 leading-relaxed">
               Your passphrase locks your vault. It is separate from your account password and it never leaves this device.
@@ -209,7 +209,7 @@ export function DigitalVaultView({
           >
             <div>
               <label htmlFor="vault-new-passphrase" className={fieldLabelClass}>
-                Master passphrase
+                Vault passphrase
               </label>
               <input
                 id="vault-new-passphrase"
@@ -279,14 +279,14 @@ export function DigitalVaultView({
             Your vault is locked
           </h2>
           <p className="text-[14px] text-foreground-secondary mb-6">
-            Enter your master passphrase to open it. Your items are only ever opened on this device.
+            Enter your vault passphrase to open it. Your items are only ever opened on this device.
           </p>
 
           <form onSubmit={handleUnlockSubmit} className="space-y-4 text-left">
             {!showRecoveryUnlock ? (
               <div>
                 <label htmlFor="vault-passphrase" className={fieldLabelClass}>
-                  Master passphrase
+                  Vault passphrase
                 </label>
                 <div className="relative">
                   <input
@@ -345,7 +345,7 @@ export function DigitalVaultView({
               className="text-foreground-secondary hover:text-foreground underline transition-colors text-[14px] py-1 inline-flex min-h-11 items-center px-2"
             >
               {showRecoveryUnlock
-                ? "Use my master passphrase instead"
+                ? "Use my vault passphrase instead"
                 : "Forgot your passphrase? Use your recovery code"}
             </button>
             <p className="text-[13px] text-foreground-secondary max-w-sm leading-relaxed">
@@ -426,7 +426,7 @@ export function DigitalVaultView({
               {beneficiaryContacts.length > 0 && (
                 <fieldset className="pt-2">
                   <legend className="block text-sm font-medium text-foreground mb-2">
-                    Who receives this after release
+                    Who receives this when items are sent
                   </legend>
                   <div className="flex flex-wrap gap-2">
                     {beneficiaryContacts.map((c) => {

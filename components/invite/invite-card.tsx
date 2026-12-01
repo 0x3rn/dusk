@@ -24,7 +24,7 @@ export type InviteCardState =
 type Phase = "choose" | "working" | "accepted" | "declined" | "expired" | "invalid";
 
 const INVALID_MESSAGE =
-  "This invitation link isn't valid. It may have been used already, or the person may have cancelled it. If you still want to take part, ask them to send a new invitation.";
+  "This invitation link isn't valid. It may have been used already, or the person may have canceled it. If you still want to take part, ask them to send a new invitation.";
 const EXPIRED_MESSAGE =
   "Invitation links work for 14 days. Ask the person who invited you to send a new one.";
 
@@ -199,12 +199,12 @@ function ChooseView({
           {owner} has asked you to be {roleSummary(state)}
         </h1>
         <p className="text-[15px] text-foreground-secondary leading-relaxed">
-          Dusk is a secure place to keep important documents and final wishes for the people someone trusts. Here is what this means for you.
+          Dusk is a secure place where someone keeps the things their family will need if something happens to them. Here is what this means for you.
         </p>
       </div>
 
       <ul className="space-y-3 text-[15px] leading-relaxed text-foreground list-none">
-        {roleExplanations(owner, state).map((line) => (
+        {roleExplanations(state).map((line) => (
           <li key={line} className="border-l-2 border-brand/50 pl-3">
             {line}
           </li>

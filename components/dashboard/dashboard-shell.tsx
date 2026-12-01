@@ -84,7 +84,7 @@ export function DashboardShell({
     { id: "overview" as DashboardView, label: "Overview", icon: LayoutDashboard },
     { id: "vault" as DashboardView, label: "Digital vault", icon: KeyRound },
     { id: "people" as DashboardView, label: "People & access", icon: Users },
-    { id: "audit" as DashboardView, label: "Audit timeline", icon: Activity },
+    { id: "audit" as DashboardView, label: "Activity history", icon: Activity },
   ];
 
   const securityNav = [
@@ -97,7 +97,7 @@ export function DashboardShell({
     overview: "Overview",
     vault: "Digital vault",
     people: "People & access",
-    audit: "Audit timeline",
+    audit: "Activity history",
     schedule: "Check-in plan",
     recovery: "Recovery kit",
     settings: "Settings",
@@ -124,7 +124,7 @@ export function DashboardShell({
                   Dusk
                 </span>
                 <span className="text-xs text-foreground-secondary font-medium mt-0.5">
-                  Your digital estate
+                  What you leave behind
                 </span>
               </div>
             </Link>
@@ -362,7 +362,7 @@ export function DashboardShell({
                     className="w-full flex items-center gap-3 px-3 min-h-11 rounded-[8px] text-[14px] font-medium text-foreground-secondary hover:bg-hover hover:text-foreground transition-colors"
                   >
                     <ExternalLink className="w-4 h-4" />
-                    <span>Security architecture</span>
+                    <span>How your vault is protected</span>
                   </Link>
                 </nav>
               </div>

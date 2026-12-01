@@ -38,7 +38,7 @@ function humanizeEventType(eventType: string): string {
 function resolveContactName(
   meta: Record<string, unknown>,
   contacts: AuditContactLike[],
-  fallback = "A trusted verifier"
+  fallback = "A trusted contact"
 ): string {
   const contactId = asString(meta.contactId);
   if (contactId) {
@@ -58,9 +58,9 @@ function resolveRole(meta: Record<string, unknown>): string {
   const isBeneficiary = Boolean(meta.isBeneficiary);
   const isTrustedVerifier = Boolean(meta.isTrustedVerifier);
 
-  if (isBeneficiary && isTrustedVerifier) return "beneficiary and trusted verifier";
+  if (isBeneficiary && isTrustedVerifier) return "beneficiary and trusted contact";
   if (isBeneficiary) return "beneficiary";
-  if (isTrustedVerifier) return "trusted verifier";
+  if (isTrustedVerifier) return "trusted contact";
   return "contact";
 }
 
@@ -100,29 +100,29 @@ export function getAuditEventDisplay(
 
     case "WORKFLOW_STATE_GRACE_PERIOD":
       return {
-        title: "Grace period started",
+        title: "Waiting period started",
         description:
           "You missed a check-in. Dusk is waiting before contacting anyone.",
       };
 
     case "WORKFLOW_STATE_ESCALATION_PENDING":
       return {
-        title: "Contacting your trusted verifiers",
-        description: "The grace period ended without a check-in.",
+        title: "Asking your trusted contacts",
+        description: "The waiting period ended without a check-in.",
       };
 
     case "WORKFLOW_STATE_VERIFICATION_REQUIRED":
       return {
         title: "Verification needed",
         description:
-          "A trusted verifier must confirm before anything is released.",
+          "A trusted contact must confirm before anything is sent.",
       };
 
     case "TRUSTED_CONTACT_SIGNALED_ALIVE": {
       const name = resolveContactName(meta, contacts);
       return {
         title: `${name} confirmed you're okay`,
-        description: "The release process was stopped.",
+        description: "The sending process was stopped.",
       };
     }
 
@@ -131,19 +131,19 @@ export function getAuditEventDisplay(
       const beneficiary = asString(meta.beneficiaryName);
       if (verifier && beneficiary) {
         return {
-          title: "Release approved",
-          description: `${verifier} approved release to ${beneficiary}.`,
+          title: "Sending approved",
+          description: `${verifier} approved sending to ${beneficiary}.`,
         };
       }
 
       const approverCount = asNumber(meta.approverCount);
       return {
-        title: "Release approved",
+        title: "Sending approved",
         description:
           approverCount !== undefined
-            ? `Release approved after ${formatCount(
+            ? `Sending approved after ${formatCount(
                 approverCount,
-                "verifier approval"
+                "contact approval"
               )}.`
             : "All required approvals were recorded.",
       };
@@ -208,7 +208,7 @@ export function getAuditEventDisplay(
     case "CHECKIN_SCHEDULE_CONFIGURED":
       return {
         title: "Check-in schedule updated",
-        description: "Your check-in interval and grace period were saved.",
+        description: "Your check-in interval and waiting period were saved.",
       };
 
     case "RECOVERY_KIT_CREATED":
@@ -293,7 +293,7 @@ export function getAuditEventDisplay(
       const name = resolveContactName(meta, contacts, "A contact");
       return {
         title: "Invitation accepted",
-        description: `${name} accepted as a ${resolveRole(meta)}. They can now take part in a release.`,
+        description: `${name} accepted as a ${resolveRole(meta)}. They can now take part in your plan.`,
       };
     }
 
@@ -316,8 +316,8 @@ export function getAuditEventDisplay(
     case "CONTACT_INVITE_CANCELED": {
       const name = resolveContactName(meta, contacts, "A contact");
       return {
-        title: "Invitation cancelled",
-        description: `You cancelled the invitation to ${name}. The link no longer works.`,
+        title: "Invitation canceled",
+        description: `You canceled the invitation to ${name}. The link no longer works.`,
       };
     }
 
@@ -331,9 +331,9 @@ export function getAuditEventDisplay(
       };
 
     case "VERIFIER_CHALLENGE_ISSUED": {
-      const name = resolveContactName(meta, contacts, "A trusted verifier");
+      const name = resolveContactName(meta, contacts, "A trusted contact");
       return {
-        title: "Verifier asked to confirm",
+        title: "Contact asked to confirm",
         description: `${name} was sent a link to confirm whether you are okay.`,
       };
     }
@@ -342,15 +342,15 @@ export function getAuditEventDisplay(
       const name = resolveContactName(meta, contacts);
       return {
         title: `${name} confirmed you're okay`,
-        description: "The release process was stopped.",
+        description: "The sending process was stopped.",
       };
     }
 
     case "FALSE_TRIGGER_CANCELED":
     case "FALSE_TRIGGER_CANCELED_BY_OWNER":
       return {
-        title: "Release process stopped",
-        description: "The process was canceled before anything was released.",
+        title: "Sending stopped",
+        description: "The process was stopped before anything was sent.",
       };
 
     case "BENEFICIARY_ACCESS_GRANT_ISSUED": {

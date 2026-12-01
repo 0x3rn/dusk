@@ -72,24 +72,24 @@ describe("contact invitation email", () => {
   it("tells a beneficiary they would receive items, and names the owner", () => {
     const m = renderEmail("CONTACT_INVITATION", { ...base, isBeneficiary: true, isTrustedVerifier: false });
     expect(m.subject).toBe("Grace Hopper has asked you to be a beneficiary on Dusk");
-    expect(m.text).toContain("you would receive the items Grace Hopper chooses for you");
-    expect(m.text).not.toContain("trusted verifier");
+    expect(m.text).toContain("You would receive the items they chose for you");
+    expect(m.text).not.toContain("trusted contact");
     expect(m.text).toContain("https://dusk.app/invite/abc");
   });
 
-  it("tells a trusted verifier they only confirm what they know and cannot see items", () => {
+  it("tells a trusted contact what they would do, without promising items", () => {
     const m = renderEmail("CONTACT_INVITATION", { ...base, isBeneficiary: false, isTrustedVerifier: true });
-    expect(m.subject).toBe("Grace Hopper has asked you to be a trusted verifier on Dusk");
-    expect(m.text).toContain("help confirm that Grace Hopper is okay");
-    expect(m.text).toContain("cannot see anything they have stored");
-    expect(m.text).not.toContain("would receive the items");
+    expect(m.subject).toBe("Grace Hopper has asked you to be a trusted contact on Dusk");
+    expect(m.text).toContain("You would be one of the people who can confirm they're okay");
+    expect(m.text).toContain("Dusk may email you to ask what you know");
+    expect(m.text).not.toContain("You would receive the items");
   });
 
   it("explains both roles when a person has both", () => {
     const m = renderEmail("CONTACT_INVITATION", { ...base, isBeneficiary: true, isTrustedVerifier: true });
-    expect(m.subject).toContain("a beneficiary and a trusted verifier");
-    expect(m.text).toContain("As a beneficiary");
-    expect(m.text).toContain("As a trusted verifier");
+    expect(m.subject).toContain("a beneficiary and a trusted contact");
+    expect(m.text).toContain("You would receive the items they chose for you");
+    expect(m.text).toContain("You would be one of the people who can confirm they're okay");
   });
 
   it("says what accepting means, how to decline, and that the link works once for 14 days", () => {
@@ -129,6 +129,6 @@ describe("contact invitation email", () => {
     const m = renderEmail("CONTACT_INVITATION", { ...base, isBeneficiary: "true", isTrustedVerifier: 1 });
     // Falls back to the safest, narrowest wording.
     expect(m.subject).toContain("a beneficiary");
-    expect(m.text).not.toContain("As a trusted verifier");
+    expect(m.text).not.toContain("You would be one of the people");
   });
 });

@@ -176,11 +176,11 @@ export interface NotificationAndAuditPersistencePort {
 const TEMPLATE_SUBJECTS: Record<NotificationTemplateKey, string> = {
   CHECKIN_REMINDER: "Dusk check-in reminder",
   MISSED_CHECKIN_ESCALATION: "URGENT: Dusk missed check-in warning",
-  BENEFICIARY_INVITATION: "You've been added to a Dusk release plan",
+  BENEFICIARY_INVITATION: "You've been added to a Dusk plan",
   CONTACT_INVITATION: "You've been asked to help with someone's Dusk plan",
   TRUSTED_VERIFIER_CHALLENGE:
-    "Action required: Dusk trusted verifier check",
-  RELEASE_PACKAGE_READY: "Dusk release package ready",
+    "ACTION REQUIRED: Confirm the status of someone you know",
+  RELEASE_PACKAGE_READY: "Items have been left for you",
   SECURITY_ALERT: "Dusk account security alert",
 };
 

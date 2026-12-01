@@ -89,7 +89,7 @@ export function SettingsView({
           Lock and sign out
                   </h2>
                   <p className="text-[13px] text-foreground-secondary mb-5">
-                    Locking closes your vault on this device. Signing out also ends your session.
+                    Locking closes your vault on this device. Signing out also signs you out of this browser.
                   </p>
 
         <div className="space-y-4 border-t border-border pt-5">
@@ -127,7 +127,7 @@ export function SettingsView({
                 Sign out of this device
               </span>
               <span className="text-[13px] text-foreground-secondary">
-                Ends your session in this browser. Your vault locks too.
+                Signs you out of Dusk in this browser. Your vault locks too.
               </span>
             </div>
 

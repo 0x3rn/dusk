@@ -1,11 +1,11 @@
 // lib/crypto/passphrase-policy.ts
-// Rules for choosing a NEW vault master passphrase. Pure, with no browser or Node imports, so the
+// Rules for choosing a NEW vault passphrase. Pure, with no browser or Node imports, so the
 // same check runs in the form (instant feedback) and in the crypto layer (the real guard).
 //
 // This applies to new passphrases only. Unlocking never checks length: a vault made when the
 // minimum was 8 characters must keep opening with the passphrase it was made with.
 
-/** Minimum length for a new vault master passphrase (was 8 before Argon2id was introduced). */
+/** Minimum length for a new vault passphrase (was 8 before Argon2id was introduced). */
 export const MIN_NEW_PASSPHRASE_LENGTH = 12;
 
 /** Upper bound so an absurd paste cannot stall key derivation. */
@@ -23,7 +23,7 @@ export function passphraseLength(passphrase: string): number {
 
 /** Plain-language messages for the form. */
 export const PASSPHRASE_PROBLEM_MESSAGES: Record<PassphraseProblem, string> = {
-  empty: "Type a master passphrase.",
+  empty: "Type a vault passphrase.",
   "too-short": `Your passphrase needs at least ${MIN_NEW_PASSPHRASE_LENGTH} characters. Add a few more words or letters.`,
   "too-long": `Your passphrase is too long. Keep it under ${MAX_PASSPHRASE_LENGTH} characters.`,
   mismatch: "The two passphrases don't match. Type the same one in both boxes.",

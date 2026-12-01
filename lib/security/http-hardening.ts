@@ -220,11 +220,11 @@ export class SlidingWindowRateLimiter {
 }
 
 export const LEGAL_SCOPE_AND_ESTATE_DISCLAIMER = {
-  version: "2026-10-01",
+  version: "2026-12-01",
   notALegalWillHeadline:
-    "Dusk is an encrypted vault and delivery system, NOT a legal will, trust, or substitute for statutory estate planning.",
+    "Dusk is an encrypted vault and delivery service. It is not a will, a trust, or a substitute for estate planning.",
   zeroKnowledgeCustodyNotice:
-    "Your vault is encrypted on your device. Dusk is built as a zero-knowledge service: we never possess your master passphrase, vault keys, or recovery kit, and cannot decrypt your vault under any circumstances—including lost credentials or legal compulsion.",
+    "Your vault is locked on your device, and Dusk never holds your vault passphrase, your keys, or your recovery kit, so we cannot open it — even if you lose your details or someone legally compels us.",
   estatePlanningGuidance:
-    "Transferring technical access to accounts, cryptographic keys, or instructions does not automatically transfer legal title or ownership under applicable probate or inheritance laws. Consult a qualified estate-planning attorney in your jurisdiction to execute a valid Last Will and Testament or Living Trust.",
+    "Passing on access to accounts, keys or instructions does not transfer legal ownership. That is decided by a valid will and the law where you live, so talk to an estate-planning lawyer about a will or trust.",
 } as const;

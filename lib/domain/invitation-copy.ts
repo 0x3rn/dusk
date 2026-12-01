@@ -10,24 +10,24 @@ export interface InvitationRoles {
 /** Used when the owner has no name on their account. Never their email address. */
 export const UNNAMED_OWNER = "Someone you know";
 
-/** "a beneficiary", "a trusted verifier" or both. */
+/** "a beneficiary", "a trusted contact" or both. */
 export function roleSummary(roles: InvitationRoles): string {
-  if (roles.isBeneficiary && roles.isTrustedVerifier) return "a beneficiary and a trusted verifier";
-  if (roles.isTrustedVerifier) return "a trusted verifier";
+  if (roles.isBeneficiary && roles.isTrustedVerifier) return "a beneficiary and a trusted contact";
+  if (roles.isTrustedVerifier) return "a trusted contact";
   return "a beneficiary";
 }
 
 /** One short paragraph per role: what the person would actually be doing. */
-export function roleExplanations(owner: string, roles: InvitationRoles): string[] {
+export function roleExplanations(roles: InvitationRoles): string[] {
   const out: string[] = [];
   if (roles.isBeneficiary) {
     out.push(
-      `As a beneficiary, you would receive the items ${owner} chooses for you if something happens to them. Dusk shares those items only after several careful checks are complete.`
+      `You would receive the items they chose for you if something happens to them. Dusk sends them only after several careful checks are complete.`
     );
   }
   if (roles.isTrustedVerifier) {
     out.push(
-      `As a trusted verifier, you would help confirm that ${owner} is okay. If they stop checking in, Dusk may email you to ask what you know. You only say what you actually know, and you cannot see anything they have stored.`
+      `You would be one of the people who can confirm they're okay. If they stop checking in, Dusk may email you to ask what you know.`
     );
   }
   return out;

@@ -1,5 +1,5 @@
 // app/api/verify/route.ts
-// A trusted verifier answers their challenge email: "they are alive", "place a hold", or
+// A trusted contact answers their challenge email: "they are alive", "place a hold", or
 // "I confirm they have died". The emailed single-use token is the only credential, so it is
 // consumed atomically before anything else happens, and the response reveals nothing about the
 // estate owner.

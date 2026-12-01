@@ -91,7 +91,7 @@ export function SiteHeader({ isAuthenticated = false }: SiteHeaderProps) {
                 href="/register"
                 className="inline-flex items-center justify-center h-11 px-5 rounded-[10px] bg-brand text-on-brand hover:bg-brand-hover text-[14px] font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand"
               >
-                Get Dusk
+                Create your vault
               </Link>
             </div>
           )}
@@ -102,7 +102,7 @@ export function SiteHeader({ isAuthenticated = false }: SiteHeaderProps) {
               href="/register"
               className="sm:hidden inline-flex items-center justify-center h-11 px-3.5 rounded-[8px] bg-brand text-on-brand hover:bg-brand-hover text-[13px] font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
-              Get Dusk
+              Create your vault
             </Link>
           )}
 
@@ -160,7 +160,7 @@ export function SiteHeader({ isAuthenticated = false }: SiteHeaderProps) {
                   onClick={() => setMobileMenuOpen(false)}
                   className="flex items-center justify-center h-12 w-full rounded-[10px] bg-brand text-on-brand hover:bg-brand-hover text-[15px] font-semibold transition-colors"
                 >
-                  Get Dusk
+                  Create your vault
                 </Link>
               </>
             )}

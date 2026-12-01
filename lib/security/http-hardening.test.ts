@@ -93,11 +93,9 @@ describe("THE-111: Production Security Headers, CSRF Protection, Rate Limiting &
   });
 
   it("4. defines explicit legal scope disclaimers distinguishing Dusk from a statutory will", () => {
-    expect(LEGAL_SCOPE_AND_ESTATE_DISCLAIMER.notALegalWillHeadline).toContain(
-      "NOT a legal will"
-    );
+    expect(LEGAL_SCOPE_AND_ESTATE_DISCLAIMER.notALegalWillHeadline).toMatch(/not a will/i);
     expect(LEGAL_SCOPE_AND_ESTATE_DISCLAIMER.zeroKnowledgeCustodyNotice).toContain(
-      "zero-knowledge"
+      "never holds your vault passphrase"
     );
   });
 });

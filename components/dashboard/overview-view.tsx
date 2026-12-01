@@ -92,8 +92,8 @@ export function OverviewView({
     statusIndicatorColor = "bg-[var(--warning-fg)]";
     statusBadgeStyle = "bg-[var(--warning-bg)] text-[var(--warning-fg)] border-[var(--warning-fg)]";
   } else if (scheduleState === "VERIFICATION_REQUIRED") {
-    statusDetail = "You missed your check-ins and your trusted verifiers have been asked to confirm. Check in now to stop the process.";
-    statusBadgeLabel = "Verifiers contacted";
+    statusDetail = "You missed your check-ins and your trusted contacts have been asked to confirm. Check in now to stop the process.";
+    statusBadgeLabel = "Contacts asked";
     statusIndicatorColor = "bg-[var(--danger-fg)]";
     statusBadgeStyle = "bg-[var(--danger-bg)] text-[var(--danger-fg)] border-[var(--danger-fg)]";
   }
@@ -191,7 +191,7 @@ export function OverviewView({
               <ConfirmAction
                 tone="default"
                 title="Pause check-ins for 30 days?"
-                description="While paused, Dusk won't send reminders or start the release process. Checking in again resumes your plan."
+                description="While paused, Dusk won't send reminders or start the sending process. Checking in again resumes your plan."
                 confirmLabel="Pause for 30 days"
                 pendingLabel="Pausing..."
                 cancelLabel="Don't pause"
@@ -231,7 +231,7 @@ export function OverviewView({
           </div>
           <div>
             <span className="block text-xs font-semibold uppercase tracking-[0.08em] text-foreground-secondary mb-1">
-              Grace period
+              Waiting period
             </span>
             <span className="text-[17px] font-semibold text-foreground tabular-nums">
               {schedule?.gracePeriodDays || 14} days
@@ -250,7 +250,7 @@ export function OverviewView({
               If Dusk is unsure
             </span>
             <span className="text-[17px] font-semibold text-foreground">
-              Releases nothing
+              Sends nothing
             </span>
           </div>
         </div>
@@ -315,7 +315,7 @@ export function OverviewView({
             <UserCheck className="w-5 h-5 text-foreground-secondary stroke-[1.75]" />
           </div>
           <span className="block text-[15px] font-semibold text-foreground mb-0.5">
-            {pluralize(verifiersCount, "Trusted verifier", "Trusted verifiers")}
+            {pluralize(verifiersCount, "Trusted contact", "Trusted contacts")}
           </span>
           <span className="block text-[13px] text-foreground-secondary">
             {verifiersCount === 0
@@ -380,12 +380,12 @@ export function OverviewView({
               Your vault is locked
             </h3>
             <p className="text-[14px] text-foreground-secondary mb-6">
-              Enter your master passphrase to open it. Your items are only ever opened on this device.
+              Enter your vault passphrase to open it. Your items are only ever opened on this device.
             </p>
 
             <form onSubmit={handleUnlockSubmit} className="flex flex-col sm:flex-row gap-2.5 mb-3 text-left">
               <label htmlFor="overview-passphrase" className="sr-only">
-                Master passphrase
+                Vault passphrase
               </label>
               <input
                 id="overview-passphrase"
@@ -394,7 +394,7 @@ export function OverviewView({
                 autoComplete="off"
                 value={passphraseInput}
                 onChange={(e) => setPassphraseInput(e.target.value)}
-                placeholder="Master passphrase"
+                placeholder="Vault passphrase"
                 className={`${fieldInputClass} w-full sm:w-auto sm:flex-1 min-w-0`}
               />
               <button

@@ -3,7 +3,7 @@ import React from "react";
 export interface SiteDoc {
   category: string;
   title: string;
-  /** Shown under the title on legal pages, for example "11 November 2026". */
+  /** Shown under the title on legal pages, for example "1 December 2026". */
   lastUpdated?: string;
   body: React.ReactNode;
 }
@@ -19,7 +19,7 @@ export const GOVERNING_LAW_PLACEHOLDER = "[GOVERNING LAW TO BE ADDED]";
 export const MINIMUM_AGE_PLACEHOLDER = "[MINIMUM AGE TO BE ADDED]";
 
 /** Date shown on the privacy policy and terms. Change it whenever either text changes. */
-export const LEGAL_LAST_UPDATED = "11 November 2026";
+export const LEGAL_LAST_UPDATED = "1 December 2026";
 
 // Same heading style for every document page, so the structure is easy to scan.
 function H({ children, id }: { children: React.ReactNode; id?: string }) {
@@ -90,9 +90,9 @@ export const SITE_DOCS: Record<string, SiteDoc> = {
         </p>
         <H3>What happens if I miss a check-in?</H3>
         <p>
-          Nothing is sent right away. You get a grace period and more reminders first. If you still don&apos;t check in,
-          Dusk asks your trusted verifiers to confirm. Your items are only released after those steps are finished.
-          You can stop the process at any time before release by checking in.
+          Nothing is sent right away. You get a waiting period and more reminders first. If you still don&apos;t check in,
+          Dusk asks your trusted contacts to confirm. Your items are only sent after those steps are finished.
+          You can stop the process at any time before anything is sent by checking in.
         </p>
         <H3>Does Dusk send text messages?</H3>
         <p>
@@ -102,12 +102,12 @@ export const SITE_DOCS: Record<string, SiteDoc> = {
         </p>
         <H3>Can I pause my plan?</H3>
         <p>
-          Yes. On the Check-in plan page you can pause reminders and the release process for 30 days, for example while
+          Yes. On the Check-in plan page you can pause reminders and the sending process for 30 days, for example while
           you travel. Pausing doesn&apos;t give anyone access to your vault. Checking in again resumes your plan.
         </p>
 
         <H>Your vault and recovery</H>
-        <H3>What is my master passphrase?</H3>
+        <H3>What is my vault passphrase?</H3>
         <p>
           It is the passphrase that locks your vault. It is different from your account password. It never leaves your
           device, so Dusk can&apos;t see it or reset it.
@@ -145,7 +145,7 @@ export const SITE_DOCS: Record<string, SiteDoc> = {
           stops your plan, so nothing is sent to the people you chose.
         </p>
         <p>
-          If a release is under way or has already happened, Settings tells you what deleting would do and asks you to
+          If items are being sent or have already been sent, Settings tells you what deleting would do and asks you to
           confirm it. People who already received their items keep what they opened. People who have not opened theirs
           yet lose access.
         </p>
@@ -155,9 +155,9 @@ export const SITE_DOCS: Record<string, SiteDoc> = {
         </p>
 
         <H>People you choose</H>
-        <H3>What is the difference between a trusted verifier and a beneficiary?</H3>
+        <H3>What is the difference between a trusted contact and a beneficiary?</H3>
         <p>
-          A trusted verifier confirms whether you are okay, or whether a release is real. A beneficiary receives the
+          A trusted contact confirms whether you&apos;re okay, or whether it really is time. A beneficiary receives the
           items you choose for them. They are separate roles. One person can have both, but they don&apos;t have to.
         </p>
         <H3>How do invitations to people work?</H3>
@@ -168,7 +168,7 @@ export const SITE_DOCS: Record<string, SiteDoc> = {
         <H3>How do my beneficiaries get what I gave them?</H3>
         <p>
           When you add a beneficiary, Dusk gives you a private unlock link to send to them yourself. Dusk
-          doesn&apos;t keep a copy, so keep track of who has one. After a release is confirmed, Dusk emails them, and
+          doesn&apos;t keep a copy, so keep track of who has one. After sending is confirmed, Dusk emails them, and
           they use the link you gave them to open only the items you assigned to them.
         </p>
 
@@ -206,7 +206,7 @@ export const SITE_DOCS: Record<string, SiteDoc> = {
         <H>What we can&apos;t see</H>
         <p>
           The title and contents of every vault item, and your folder names, are encrypted on your device before they
-          are uploaded. Your master passphrase and your recovery code never leave your device. Dusk staff, the
+          are uploaded. Your vault passphrase and your recovery code never leave your device. Dusk staff, the
           companies that help us, and our own systems can&apos;t read your vault. Because we can&apos;t read it, we
           can&apos;t hand it over in readable form if someone asks us to.
         </p>
@@ -225,11 +225,11 @@ export const SITE_DOCS: Record<string, SiteDoc> = {
           </li>
           <li>
             <strong className="text-foreground">The people you add.</strong>{" "}Each person&apos;s name, email address,
-            role (beneficiary, trusted verifier or both), status, and a phone number if you give one. We use them to
+            role (beneficiary, trusted contact or both), status, and a phone number if you give one. We use them to
             contact those people as part of your plan.
           </li>
           <li>
-            <strong className="text-foreground">Your check-in plan.</strong>{" "}How often you check in, your grace period,
+            <strong className="text-foreground">Your check-in plan.</strong>{" "}How often you check in, your waiting period,
             your last check-in, and a history of how the plan has moved through its steps.
           </li>
           <li>
@@ -328,11 +328,11 @@ export const SITE_DOCS: Record<string, SiteDoc> = {
             },
             {
               term: "Security, activity and message records",
-              text: "Kept for up to 12 months. We delete them automatically once they are 12 months old. The one exception is a plan that has been released: see Released plans.",
+              text: "Kept for up to 12 months. We delete them automatically once they are 12 months old. The one exception is a plan that has been sent: see Sent plans.",
             },
             {
-              term: "Released plans",
-              text: "If your plan has been released, we keep the records of the release and of what was sent, to whom and when, for 12 months after the release, so we can show it was delivered. Your activity and message records are kept for the same time. After that they are deleted automatically.",
+              term: "Sent plans",
+              text: "If your plan has been sent, we keep the records of what was sent, to whom and when, for 12 months after it was sent, so we can show it was delivered. Your activity and message records are kept for the same time. After that they are deleted automatically.",
             },
             {
               term: "Payment records",
@@ -353,8 +353,8 @@ export const SITE_DOCS: Record<string, SiteDoc> = {
         <H3>In the app</H3>
         <p>
           Sign in, open Settings, and choose Delete account at the bottom. Dusk emails a 6-digit code to the address on
-          your account. You enter the code and type your email to confirm. If a release is under way or has already
-          happened, you also confirm that you understand what deleting does to it.
+          your account. You enter the code and type your email to confirm. If items are being sent or have already been
+          sent, you also confirm that you understand what deleting does to it.
         </p>
         <p>
           The deletion happens straight away. Your account and sign-in, your encrypted vault items and folders, your
@@ -365,8 +365,8 @@ export const SITE_DOCS: Record<string, SiteDoc> = {
           later, as a new account.
         </p>
         <p>
-          Deleting your account also ends your check-in plan. Nothing will be released or sent to the people you chose,
-          and any unlock link you gave them stops working. If your plan has already been released, people who opened
+          Deleting your account also ends your check-in plan. Nothing will be sent to the people you chose,
+          and any unlock link you gave them stops working. If your plan has already been sent, people who opened
           their items keep what they opened, and people who have not opened theirs yet lose access. If you want someone
           to have something, give it to them another way first.
         </p>
@@ -441,14 +441,14 @@ export const SITE_DOCS: Record<string, SiteDoc> = {
         <H id="your-responsibilities">Your account and your vault</H>
         <p>You are responsible for:</p>
         <UL>
-          <li>keeping your account password, master passphrase and recovery kit safe, and not sharing them;</li>
+          <li>keeping your account password, vault passphrase and recovery kit safe, and not sharing them;</li>
           <li>keeping the details of your people up to date, and giving each beneficiary the unlock link;</li>
           <li>deciding who receives what, and what you store;</li>
           <li>checking in, or pausing your plan, when you need to.</li>
         </UL>
         <p>
           Your vault is encrypted on your device and Dusk can&apos;t read it. That means we can&apos;t recover a lost
-          master passphrase or a lost recovery code. If you lose both, nobody, including us, can open your vault, and
+          vault passphrase or a lost recovery code. If you lose both, nobody, including us, can open your vault, and
           what is in it is lost.
         </p>
 
@@ -468,10 +468,10 @@ export const SITE_DOCS: Record<string, SiteDoc> = {
           policy, together with ours: <Placeholder>{REFUND_POLICY_PLACEHOLDER}</Placeholder>.
         </p>
 
-        <H>How a release works, and its limits</H>
+        <H>How sending works, and its limits</H>
         <p>
-          Dusk follows the steps you set. It reminds you, waits through your grace period, asks your trusted
-          verifiers to confirm, and only then lets your beneficiaries open what you gave them. Please know the limits:
+          Dusk follows the steps you set. It reminds you, waits through your waiting period, asks your trusted
+          contacts to confirm, and only then lets your beneficiaries open what you gave them. Please know the limits:
         </p>
         <UL>
           <li>
@@ -483,7 +483,7 @@ export const SITE_DOCS: Record<string, SiteDoc> = {
             them and can&apos;t promise delivery.
           </li>
           <li>
-            A release can be late or may not happen if reminders go unseen, your people don&apos;t respond, or the
+            Items can arrive late or not at all if reminders go unseen, your people don&apos;t respond, or the
             service is down.
           </li>
           <li>
@@ -517,7 +517,7 @@ export const SITE_DOCS: Record<string, SiteDoc> = {
           You can delete your account yourself at any time: sign in, open Settings, and choose Delete account. If you
           can&apos;t sign in, you can ask us by email. See{" "}
           <A href="/privacy#delete-your-data">how to delete your data</A>. Deleting your account ends your plan and your
-          Lifetime purchase, and we can&apos;t restore either. If a release is under way or has already happened,
+          Lifetime purchase, and we can&apos;t restore either. If items are being sent or have already been sent,
           deleting your account stops it, and people who have not yet opened their items lose access to them.
         </p>
 

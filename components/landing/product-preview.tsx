@@ -40,7 +40,7 @@ export function ProductPreview() {
           </div>
           <div className="p-3.5 sm:p-4">
             <span className="block text-xs font-medium uppercase tracking-wider text-foreground-secondary mb-1">
-              Release Plan
+              Sending Plan
             </span>
             <span className="text-[13px] sm:text-[14px] font-semibold text-foreground flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-brand shrink-0" aria-hidden="true" />
@@ -55,7 +55,7 @@ export function ProductPreview() {
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 mb-4">
             <div>
               <span className="text-xs font-semibold uppercase tracking-[0.08em] text-foreground-secondary">
-                YOUR DIGITAL ESTATE
+                WHAT YOU LEAVE BEHIND
               </span>
               <h3 className="text-[16px] sm:text-[17px] font-semibold text-foreground">
                 A plan you control
@@ -108,11 +108,11 @@ export function ProductPreview() {
               <div className="flex items-center gap-2 mb-1.5">
                 <CheckCircle2 className="w-4 h-4 text-accent-text stroke-[1.75]" />
                 <h4 className="text-[13px] font-semibold text-foreground">
-                  Controlled release
+                  Only when confirmed
                 </h4>
               </div>
               <p className="text-[12px] text-foreground-secondary leading-relaxed">
-                Nothing is released until it&apos;s verified.
+                Nothing is sent until it&apos;s verified.
               </p>
             </div>
           </div>
@@ -132,7 +132,7 @@ export function ProductPreview() {
                   </span>
                 </div>
                 <span className="text-foreground-secondary pl-[22px] sm:pl-0">
-                  Elena · after 2 verifiers confirm
+                  Elena · after 2 contacts confirm
                 </span>
               </div>
               <div className="px-3.5 py-2.5 flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
@@ -152,7 +152,7 @@ export function ProductPreview() {
 
         {/* Footer Caption */}
         <div className="py-3 border-t border-border bg-elevated text-foreground-muted flex items-center justify-between text-xs px-4 sm:px-5">
-          <span>Illustrative product preview — not a live vault or a security certification.</span>
+          <span>An example of a Dusk vault. It is not a live account.</span>
         </div>
       </div>
     </div>

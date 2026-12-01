@@ -67,7 +67,7 @@ export default function UnlockPage({
         privateKeyInput.trim() || window.location.hash.replace("#", "").trim();
       if (!privKey) {
         throw new Error(
-          "Your unlock key is missing. Use the full link you were given, or paste the key below."
+          "The code from your link is missing. Use the full link you were given, or paste the code below."
         );
       }
 
@@ -171,7 +171,7 @@ export default function UnlockPage({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `dusk-release-package-${contactId}.json`;
+    a.download = `dusk-items-${contactId}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -195,7 +195,7 @@ export default function UnlockPage({
             <h1>Open the items shared with you</h1>
           </CardTitle>
           <CardDescription className="text-sm leading-relaxed">
-            Someone chose you to receive items from their Dusk vault. Fill in the three boxes below to open them. Everything is opened on this device. Dusk never sees what is inside.
+            Someone chose you to receive items from their Dusk vault. Fill in the three boxes below to open them. This all happens on your device, so Dusk never sees what&apos;s inside.
           </CardDescription>
         </CardHeader>
 
@@ -240,12 +240,12 @@ export default function UnlockPage({
                   className={`${fieldInputClass} h-11 sm:h-10`}
                 />
                 <span id="unlock-token-hint" className={fieldHintClass}>
-                  Sent to you by Dusk when the release was confirmed. It works once.
+                  Sent to you by Dusk when your items were sent. It works once.
                 </span>
               </div>
               <div>
                 <label htmlFor="unlock-key" className={fieldLabelClass}>
-                  Your unlock key
+                  The code from your link
                 </label>
                 <input
                   id="unlock-key"
@@ -260,7 +260,7 @@ export default function UnlockPage({
                   className={`${fieldInputClass} h-11 sm:h-10 font-mono text-[13px]`}
                 />
                 <span id="unlock-key-hint" className={fieldHintClass}>
-                  This is the long part of the link the owner gave you, after the # sign. If you opened that full link, it is already filled in. It never leaves this device.
+                  This is the long code at the end of the link you were given, after the # sign. If you opened that link, it is already filled in. It never leaves this device.
                 </span>
               </div>
               <Button type="submit" disabled={isAttempting} className="w-full text-[15px] h-auto min-h-11 py-2.5 whitespace-normal text-center">
@@ -306,7 +306,7 @@ export default function UnlockPage({
 
               <details className="text-sm text-muted-foreground">
                 <summary className="cursor-pointer select-none hover:text-foreground">
-                  Technical check code
+                  Security check
                 </summary>
                 <p className="mt-2 text-xs font-mono break-all">{manifestHash}</p>
               </details>

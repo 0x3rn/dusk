@@ -38,7 +38,7 @@ const ContactSchema = z
     publicKeyBase64: base64(200).nullish(),
   })
   .refine((c) => c.isBeneficiary || c.isTrustedVerifier, {
-    message: "A contact must be designated as a Beneficiary, a Trusted Verifier, or both.",
+    message: "A contact must be designated as a beneficiary, a trusted contact, or both.",
   })
   .refine((c) => !c.isBeneficiary || Boolean(c.publicKeyBase64), {
     message: "A beneficiary needs a public key so items can be wrapped for them.",
